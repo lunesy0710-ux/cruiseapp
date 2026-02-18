@@ -1,0 +1,192 @@
+import React, { useState } from 'react';
+import { 
+  Calendar, 
+  MapPin, 
+  Clock, 
+  Ship, 
+  Plane, 
+  Utensils, 
+  Camera, 
+  Info,
+  Navigation,
+  ChevronRight,
+  Anchor
+} from 'lucide-react';
+
+const App = () => {
+  const [activeDay, setActiveDay] = useState(0);
+
+  const itinerary = [
+    {
+      date: "2/21 (금)",
+      title: "마르세유, 프랑스 (출발)",
+      status: "승선 & 시내 핵심 투어",
+      steps: [
+        { time: "09:30", content: "비트롤 호텔 → 항구(MPCT) 이동", icon: <Navigation size={18} />, sub: "우버/택시 약 25분" },
+        { time: "10:00", content: "크루즈 체크인 및 수하물 위탁", icon: <Ship size={18} />, sub: "짐 부치고 승선 카드 수령" },
+        { time: "11:30", content: "선내 뷔페 점심 식사", icon: <Utensils size={18} />, color: "text-blue-500", sub: "배 안에서 여유롭게 식사" },
+        { time: "13:30", content: "비외 포르 (구항구) 이동", icon: <Anchor size={18} />, sub: "요트 정박장과 활기찬 항구 풍경" },
+        { time: "14:30", content: "르 파니에 지구 탐방", icon: <Camera size={18} />, sub: "아기자기한 골목과 그래피티 사진 명당" },
+        { time: "15:30", content: "뮤쎔 (Mucem) 외관 감상", icon: <Camera size={18} />, sub: "바다 위 현대적 건축미 감상" },
+        { time: "16:30", content: "항구 복귀 및 최종 승선", icon: <Ship size={18} />, sub: "18:00 출항 (All Aboard 17:00)" }
+      ]
+    },
+    {
+      date: "2/22 (토)",
+      title: "제노바, 이탈리아",
+      status: "카루지 골목 & 해안 마을",
+      steps: [
+        { time: "08:30", content: "라 란테르나 (등대)", icon: <MapPin size={18} />, sub: "항구 근처 역사적 등대" },
+        { time: "10:00", content: "페라리 광장 & 카루지 골목", icon: <MapPin size={18} />, sub: "미로 같은 골목길 산책" },
+        { time: "11:30", content: "보카다세 (Boccadasse)", icon: <Camera size={18} />, sub: "31번 버스 이용, 파스텔톤 마을" },
+        { time: "14:00", content: "네르비 해안 산책로", icon: <MapPin size={18} />, sub: "기차로 이동, 자연경관 만끽" },
+        { time: "16:30", content: "뷰포인트 몬탈토", icon: <Camera size={18} />, sub: "전망 좋은 곳에서 포카치아 간식" }
+      ]
+    },
+    {
+      date: "2/23 (일)",
+      title: "치비타베키아/로마",
+      status: "로마 핵심 정복",
+      steps: [
+        { time: "07:30", content: "항구 → 로마 이동", icon: <Navigation size={18} />, sub: "기차 이용 (약 1시간 20분)" },
+        { time: "09:00", content: "바티칸 박물관 & 베드로 대성당", icon: <Camera size={18} />, sub: "예약 필수! 예술의 정점" },
+        { time: "12:00", content: "트레비 분수 & 점심 식사", icon: <Utensils size={18} />, sub: "동전 던지며 소원 빌기" },
+        { time: "14:00", content: "콜로세움 (외관)", icon: <MapPin size={18} />, sub: "로마의 압도적 랜드마크" },
+        { time: "15:30", content: "트라스테베레 지구", icon: <MapPin size={18} />, sub: "현지 감성 골목길 산책" },
+        { time: "16:30", content: "로마 기차역 이동 및 복귀", icon: <Navigation size={18} />, color: "text-red-500" }
+      ]
+    },
+    {
+      date: "2/24 (월)",
+      title: "메시나/타오르미나",
+      status: "시칠리아의 진주",
+      steps: [
+        { time: "12:30", content: "메시나 → 타오르미나 이동", icon: <Navigation size={18} />, sub: "셔틀/기차 약 1시간" },
+        { time: "13:30", content: "이솔라 벨라 (아름다운 섬)", icon: <Camera size={18} />, sub: "신비로운 해변 풍경" },
+        { time: "14:30", content: "고대 극장 & 코르소 움베르토", icon: <MapPin size={18} />, sub: "에트나 화산 배경의 최고 뷰" },
+        { time: "17:00", content: "시계탑 & 메시나 시내", icon: <Clock size={18} />, sub: "정오 쇼는 놓쳐도 외관 감상 가능" },
+        { time: "19:00", content: "항구 복귀", icon: <Ship size={18} />, sub: "20:00 출항" }
+      ]
+    },
+    {
+      date: "2/25 (화)",
+      title: "발레타, 몰타",
+      status: "UNESCO 유산 탐방",
+      steps: [
+        { time: "09:30", content: "블루 그로토 (푸른 동굴)", icon: <Camera size={18} />, sub: "보트 투어 (현금 준비)" },
+        { time: "11:30", content: "딩글리 절벽 & 임디나", icon: <MapPin size={18} />, sub: "고요한 도시와 탁 트인 절벽" },
+        { time: "14:00", content: "어퍼 바라카 가든 & 성 요한 대성당", icon: <Camera size={18} />, sub: "그랜드 하버 전망" },
+        { time: "16:00", content: "발레타 워터프런트", icon: <Ship size={18} />, sub: "항구 앞 알록달록한 문" }
+      ]
+    },
+    {
+      date: "2/27 (목)",
+      title: "바르셀로나, 스페인",
+      status: "가우디와 지중해",
+      steps: [
+        { time: "08:30", content: "사그라다 파밀리아", icon: <Camera size={18} />, sub: "예약 필수! 스테인드글라스 감상" },
+        { time: "10:30", content: "구엘 공원", icon: <MapPin size={18} />, sub: "동화 같은 가우디 정원" },
+        { time: "12:30", content: "벙커 델 카르멜", icon: <Camera size={18} />, sub: "360도 무료 전망대" },
+        { time: "14:30", content: "람블라스 거리 & 보케리아 시장", icon: <Utensils size={18} />, sub: "하몽/과일 컵 먹거리 투어" },
+        { time: "16:30", content: "바르셀로네타 해변", icon: <MapPin size={18} />, sub: "해변 산책로 걷기" }
+      ]
+    },
+    {
+      date: "2/28 (금)",
+      title: "마르세유 (귀국)",
+      status: "깔랑끄 국립공원 투어",
+      steps: [
+        { time: "08:30", content: "하선 후 생 샤를 역 이동", icon: <Navigation size={18} />, sub: "짐 보관소에 캐리어 맡기기" },
+        { time: "09:30", content: "깔랑끄 국립공원 이동", icon: <MapPin size={18} />, sub: "에메랄드빛 바다와 석회암 절벽" },
+        { time: "13:30", content: "시내 복귀 및 간단한 점심", icon: <Utensils size={18} />, sub: "구항구 근처에서 마지막 식사" },
+        { time: "15:40", content: "공항 셔틀 탑승", icon: <Plane size={18} />, color: "text-blue-600", sub: "역에서 공항으로 직행" },
+        { time: "18:05", content: "마르세유 공항 출발", icon: <Plane size={18} />, sub: "인천행 비행기 탑승" }
+      ]
+    }
+  ];
+
+  return (
+    <div className="flex flex-col h-screen bg-white font-sans text-gray-900 overflow-hidden">
+      {/* Top Bar */}
+      <div className="p-6 pb-2 shrink-0">
+        <div className="flex justify-between items-center mb-4">
+          <h1 className="text-2xl font-bold tracking-tight">여행 일정</h1>
+          <div className="bg-gray-100 p-2 rounded-full">
+            <Ship size={20} className="text-gray-600" />
+          </div>
+        </div>
+        
+        {/* Day Selector */}
+        <div className="flex gap-2 overflow-x-auto no-scrollbar py-2">
+          {itinerary.map((day, idx) => (
+            <button
+              key={idx}
+              onClick={() => setActiveDay(idx)}
+              className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
+                activeDay === idx 
+                ? "bg-blue-600 text-white shadow-lg shadow-blue-200" 
+                : "bg-gray-50 text-gray-400 border border-gray-100"
+              }`}
+            >
+              {day.date.split(' ')[0]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Content Area */}
+      <div className="flex-1 overflow-y-auto px-6">
+        <div className="py-4">
+          <div className="mb-6">
+            <span className="text-blue-600 font-bold text-sm tracking-widest uppercase">{itinerary[activeDay].status}</span>
+            <h2 className="text-2xl font-extrabold mt-1">{itinerary[activeDay].title}</h2>
+          </div>
+
+          <div className="space-y-6">
+            {itinerary[activeDay].steps.map((step, idx) => (
+              <div key={idx} className="flex gap-4">
+                <div className="flex flex-col items-center">
+                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${step.color ? 'bg-blue-50 text-blue-600' : 'bg-gray-50 text-gray-400'}`}>
+                    {step.icon}
+                  </div>
+                  {idx !== itinerary[activeDay].steps.length - 1 && (
+                    <div className="w-[2px] h-full bg-gray-50 my-2"></div>
+                  )}
+                </div>
+                <div className="flex-1 pt-1 pb-4">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-bold text-gray-400">{step.time}</span>
+                  </div>
+                  <h3 className={`font-bold ${step.color || 'text-gray-800'}`}>{step.content}</h3>
+                  {step.sub && <p className="text-sm text-gray-500 mt-1">{step.sub}</p>}
+                </div>
+                <ChevronRight size={16} className="text-gray-200 self-start mt-8" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Tip Card */}
+        <div className="my-8 p-6 bg-blue-50 rounded-3xl border border-blue-100">
+          <div className="flex items-center gap-3 mb-3">
+            <Info size={20} className="text-blue-600" />
+            <span className="font-bold text-blue-900">오늘의 팁</span>
+          </div>
+          <ul className="space-y-2 text-sm text-blue-800/80 font-medium">
+            <li className="flex gap-2"><span>•</span> {activeDay === 0 ? "구항구 근처 수산시장은 오전 일찍 가야 가장 활기차요!" : "일정 사이 이동 시간을 넉넉히 잡으세요."}</li>
+            <li className="flex gap-2"><span>•</span> {activeDay === 6 ? "깔랑끄는 생각보다 많이 걸을 수 있으니 편한 신발 필수!" : "귀국 전 공항 셔틀 시간표를 다시 한번 확인하세요."}</li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Bottom Floating Action */}
+      <div className="p-6 bg-gradient-to-t from-white via-white to-transparent shrink-0">
+        <button className="w-full bg-gray-900 text-white py-4 rounded-2xl font-bold shadow-xl active:scale-95 transition-transform">
+          오늘의 전체 지도 보기
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default App;
